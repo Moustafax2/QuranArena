@@ -102,14 +102,14 @@ UI as a function of state, through the app's real components and hooks.
 5. [Rendering, performance and styling](03-react/05-rendering-performance-styling.md): conditional rendering, keys, re-renders, Tailwind CSS, accessibility
 - [Checkpoint](03-react/checkpoint.md)
 
-### 04 Next.js 🚧
-- The App Router: folders become URLs, `page.tsx`, `layout.tsx`, `loading.tsx`, `error.tsx`, `not-found.tsx`
-- Server components vs client components (`"use client"`, `"server-only"`)
-- Dynamic routes (`surah/[id]`, `play/[roomId]`) and data fetching with caching (`revalidate`)
-- API routes (`route.ts`): reading requests, returning JSON, status codes
-- `proxy.ts` (formerly middleware), cookies and headers
-- Environment variables and `next.config.ts`
-- Checkpoint
+### [04 Next.js](04-nextjs/README.md) ✅
+The framework around React: routing, where code runs, caching, and the backend.
+1. [Routing and the App Router](04-nextjs/01-routing.md): folders as URLs, special files, dynamic segments, navigation
+2. [Server and client components](04-nextjs/02-server-and-client-components.md): the `"use client"` boundary, hydration, `server-only`, `NEXT_PUBLIC_` variables
+3. [Data fetching, caching, loading and errors](04-nextjs/03-data-fetching-and-caching.md): async server components, `revalidate`, static vs dynamic, `loading.tsx`, `error.tsx`
+4. [Route handlers: the backend](04-nextjs/04-route-handlers.md): HTTP basics, the API map, the anatomy of a route, the cookie carrier
+5. [proxy.ts, configuration and the build](04-nextjs/05-proxy-config-build.md): origin and consent checks, `next.config.ts`, env files, Vercel
+- [Checkpoint](04-nextjs/checkpoint.md)
 
 ### 05 Supabase and SQL 🚧
 - What a relational database is; SQL from zero (`SELECT`, `INSERT`, `JOIN`, constraints)
