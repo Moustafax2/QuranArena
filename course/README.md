@@ -1,0 +1,161 @@
+# Quran Arena: Learn the Stack by Learning the Repo
+
+This course teaches the technologies Quran Arena is built with (JavaScript, TypeScript, React, Next.js, Supabase/PostgreSQL) and, at the same time, walks through this repository until you can explain every part of it: the reader, the games, flashcards, multiplayer, sign-in, security and privacy.
+
+It assumes beginner JavaScript, HTML and CSS and nothing else. Every concept is introduced from zero, then shown in real Quran Arena code.
+
+## How to use this course
+
+1. **Open the repo in VS Code** and read the lessons in the Markdown preview (`Ctrl+Shift+V`, or `Cmd+Shift+V` on Mac). Links like [`src/lib/settle.ts#L13`](../src/lib/settle.ts#L13) open the file at that line. On GitHub the same links work too.
+2. **Do every exercise.** Reading alone won't stick. Most exercises ask you to read a file and answer a question, run something, or make a small change and watch what breaks. Write your answers in a notebook or in `misc/course-notes.md` (the `misc/` folder is git-ignored, so nothing you write there gets committed).
+3. **Throw-away code goes in `misc/course-playground/`.** That folder is ignored by git and excluded from the TypeScript build, so experiments there can't break the app.
+4. **When you change real app code in an exercise, undo it afterwards** with `git restore <file>` (or `git stash`). Exercises that say *"break it on purpose"* are meant to be reverted.
+5. **Take the checkpoint at the end of each module** before moving on. Answers are in a separate file in the same folder. If you score below about 70%, reread the lessons you missed.
+6. **Use Claude Code as a tutor.** Open it beside the lesson and ask "explain line 42 of this file", "why is this `async`?", or "check my answer to exercise 3". Ask it to explain, not to do the exercise for you.
+
+### Conventions in the lessons
+
+- **Concept** sections explain an idea in general.
+- **In Quran Arena** sections show where the idea lives in this repo, with links.
+- **Exercise** blocks are things to do. Exercises marked ⚠ change real files: revert them afterwards.
+- Code blocks labelled `// from src/...` are copied from the repo. The repo may change after the course was written, so if a line number is off by a few lines, search the file for the snippet.
+
+## Suggested schedule (about 4 weeks, 2 to 3 hours a day)
+
+| Week | Modules |
+|------|---------|
+| 1 | 00 Orientation, 01 JavaScript, 02 TypeScript |
+| 2 | 03 React, 04 Next.js |
+| 3 | 05 Supabase and SQL, 06 Auth, security and privacy |
+| 4 | 07 Feature deep dives, 08 Testing and deployment, 09 Capstone |
+
+Go faster or slower as you like. Modules 01 to 04 are the foundation; don't skip them even if they feel slow.
+
+## The big picture
+
+This is the whole system in one diagram. By the end of the course you should be able to explain every box and arrow.
+
+```mermaid
+flowchart LR
+    subgraph Browser["Your browser"]
+        UI["React components<br/>(src/components, src/app/**/page.tsx)"]
+        LS[("localStorage<br/>guest data, settings")]
+    end
+
+    subgraph Vercel["Next.js server (hosted on Vercel)"]
+        Proxy["proxy.ts<br/>origin + consent checks"]
+        Pages["Server components<br/>(pages rendered on the server)"]
+        API["API routes<br/>(src/app/api/**/route.ts)"]
+        Lib["src/lib/**<br/>business logic"]
+    end
+
+    subgraph Supabase["Supabase"]
+        DB[("PostgreSQL<br/>players, rooms, games,<br/>flashcards, privacy...")]
+        Edge["Edge Functions<br/>(supabase/functions/*)<br/>multiplayer game logic"]
+    end
+
+    QF["Quran Foundation<br/>OAuth sign-in + user API<br/>(bookmarks)"]
+    QAPI["Quran content API<br/>verses, chapters, audio"]
+
+    UI -- "fetch('/api/...')" --> Proxy --> API
+    UI <--> LS
+    Pages --> Lib
+    API --> Lib
+    Lib -- "service-role key" --> DB
+    Lib -- "secret header" --> Edge --> DB
+    Lib --> QAPI
+    Lib <--> QF
+```
+
+## Full outline
+
+Status: ✅ written · 🚧 being written
+
+### [00 Orientation](00-orientation/README.md) ✅
+Set up the project, run it, and get a map of the repo before learning any syntax.
+- What each top-level folder is for
+- How a page load and a button click travel through the system
+- Running the app and the tests locally
+
+### [01 Modern JavaScript](01-javascript/README.md) ✅
+The JavaScript the repo actually uses, which is a lot more than a beginner course covers.
+1. [Values, variables and functions](01-javascript/01-values-and-functions.md): `const`/`let`, arrow functions, template literals, truthiness, `??` and `?.`, closures
+2. [Objects and arrays](01-javascript/02-objects-and-arrays.md): destructuring, spread, `map`/`filter`/`reduce`, `Map` and `Set`, immutable updates
+3. [Asynchronous JavaScript](01-javascript/03-async.md): the event loop, Promises, `async`/`await`, `fetch`, `Promise.all`, timers and polling
+4. [Modules, errors and classes](01-javascript/04-modules-errors-classes.md): `import`/`export`, `try`/`catch`, custom error classes, JSON
+- [Checkpoint](01-javascript/checkpoint.md)
+
+### [02 TypeScript](02-typescript/README.md) ✅
+Types as a tool for reading code, not just a hurdle for writing it.
+1. [Basic types, interfaces and type aliases](02-typescript/01-basic-types.md)
+2. [Unions, narrowing and type guards](02-typescript/02-unions-and-narrowing.md): how `api-validation.ts` checks untrusted input
+3. [Generics and utility types](02-typescript/03-generics-and-utility-types.md): `Promise<T>`, `Record`, `Partial`, `Pick`, `Omit`
+4. [The TypeScript toolchain](02-typescript/04-toolchain.md): `tsconfig.json`, the `@/` path alias, `tsc`, `tsx`, ESLint
+- [Checkpoint](02-typescript/checkpoint.md)
+
+### 03 React 🚧
+- Components, JSX and props (`src/components/ui/Button.tsx`, `SurahCard.tsx`)
+- State with `useState`, events and forms
+- Effects with `useEffect`: data fetching, timers, cleanup (`useRoom.ts`, `useGame.ts`)
+- Custom hooks and Context (`useAuth.ts`, `VersePlayerContext.tsx`, `providers.tsx`)
+- Rendering lists, conditional UI, and Tailwind CSS styling
+- Checkpoint
+
+### 04 Next.js 🚧
+- The App Router: folders become URLs, `page.tsx`, `layout.tsx`, `loading.tsx`, `error.tsx`, `not-found.tsx`
+- Server components vs client components (`"use client"`, `"server-only"`)
+- Dynamic routes (`surah/[id]`, `play/[roomId]`) and data fetching with caching (`revalidate`)
+- API routes (`route.ts`): reading requests, returning JSON, status codes
+- `proxy.ts` (formerly middleware), cookies and headers
+- Environment variables and `next.config.ts`
+- Checkpoint
+
+### 05 Supabase and SQL 🚧
+- What a relational database is; SQL from zero (`SELECT`, `INSERT`, `JOIN`, constraints)
+- The Quran Arena data model, table by table (with an ER diagram)
+- Migrations: reading `supabase/migrations/` in order
+- Supabase clients: anon key vs service-role key, and why the app uses the server for everything
+- Row Level Security, grants (`012_revoke_client_grants.sql`) and RPC functions (`004_atomic_score_rpc.sql`)
+- Transactions and race conditions (`014_multiplayer_atomic_transitions.sql`)
+- Running Supabase locally
+- Checkpoint
+
+### 06 Auth, security and privacy 🚧
+- HTTP, cookies and sessions from zero
+- OAuth 2.0 and OpenID Connect with PKCE: the Quran Foundation sign-in flow, step by step (sequence diagram)
+- The encrypted session cookie (`qf-user/session.ts`) and token refresh
+- Guest players and signed guest tokens
+- `proxy.ts`: same-origin checks (CSRF) and the consent gate
+- Input validation, safe error messages (`public-error.ts`), secrets, and the service-role key
+- Privacy features: consent, data export, deletion, retention jobs
+- Checkpoint
+
+### 07 Feature deep dives 🚧
+- The Quran reader: chapters, verses, Mushaf pages, audio and the verse player
+- Game question generation (`question-generator.ts`) and solo play
+- Multiplayer end to end: rooms, Edge Functions, polling, deadlines, and race conditions (sequence diagrams)
+- Flashcards: the Arabic lexicon, card intake, FSRS and SM-2 scheduling, the review queue
+- Memorization tester, progress dashboard, friends and invitations, bookmarks sync
+- Checkpoint
+
+### 08 Testing, scripts and deployment 🚧
+- How the test suite is organised (`scripts/run-progress-tests.ts`, `node:assert`)
+- Writing a new test
+- The data scripts (lexical DB, translations)
+- Linting, type checking, `verify:release`
+- Deployment on Vercel and Supabase, environment variables in production
+- Checkpoint
+
+### 09 Capstone 🚧
+Design and build a small real feature from the database to the UI, with a test, on your own branch. The module gives a few options, a checklist, and the questions a reviewer would ask.
+
+## Where to get help
+
+- Ask Claude Code beside the lesson (see "How to use this course").
+- Official docs, which are worth bookmarking now:
+  - JavaScript: [MDN JavaScript Guide](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide)
+  - TypeScript: [TypeScript Handbook](https://www.typescriptlang.org/docs/handbook/intro.html)
+  - React: [react.dev/learn](https://react.dev/learn)
+  - Next.js: [nextjs.org/docs](https://nextjs.org/docs)
+  - Supabase: [supabase.com/docs](https://supabase.com/docs)
+  - PostgreSQL: [postgresql.org/docs](https://www.postgresql.org/docs/current/tutorial.html)
