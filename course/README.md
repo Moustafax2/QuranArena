@@ -93,13 +93,14 @@ Types as a tool for reading code, not just a hurdle for writing it.
 4. [The TypeScript toolchain](02-typescript/04-toolchain.md): `tsconfig.json`, the `@/` path alias, `tsc`, `tsx`, ESLint
 - [Checkpoint](02-typescript/checkpoint.md)
 
-### 03 React 🚧
-- Components, JSX and props (`src/components/ui/Button.tsx`, `SurahCard.tsx`)
-- State with `useState`, events and forms
-- Effects with `useEffect`: data fetching, timers, cleanup (`useRoom.ts`, `useGame.ts`)
-- Custom hooks and Context (`useAuth.ts`, `VersePlayerContext.tsx`, `providers.tsx`)
-- Rendering lists, conditional UI, and Tailwind CSS styling
-- Checkpoint
+### [03 React](03-react/README.md) ✅
+UI as a function of state, through the app's real components and hooks.
+1. [Components, JSX and props](03-react/01-components-jsx-props.md): `SurahCard`, `Button`, `children`, composition
+2. [State and events](03-react/02-state-and-events.md): `useState`, updater functions, controlled inputs, lifting state up (the `/play` page)
+3. [Effects and refs](03-react/03-effects-and-refs.md): `useEffect`, cleanup, race conditions, `AbortController`, debouncing, `useRef`
+4. [Context and custom hooks](03-react/04-context-and-custom-hooks.md): `useAuth`, `VersePlayerContext`, `providers.tsx`, `useMemo`/`useCallback`
+5. [Rendering, performance and styling](03-react/05-rendering-performance-styling.md): conditional rendering, keys, re-renders, Tailwind CSS, accessibility
+- [Checkpoint](03-react/checkpoint.md)
 
 ### 04 Next.js 🚧
 - The App Router: folders become URLs, `page.tsx`, `layout.tsx`, `loading.tsx`, `error.tsx`, `not-found.tsx`
