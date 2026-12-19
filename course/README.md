@@ -132,21 +132,22 @@ Who is calling, what they may do, and what the app keeps about them. Includes a 
 6. [Privacy](06-auth-security/06-privacy.md): consent receipts, export, deletion and the erasure ledger, disconnect, retention jobs
 - [Checkpoint](06-auth-security/checkpoint.md)
 
-### 07 Feature deep dives 🚧
-- The Quran reader: chapters, verses, Mushaf pages, audio and the verse player
-- Game question generation (`question-generator.ts`) and solo play
-- Multiplayer end to end: rooms, Edge Functions, polling, deadlines, and race conditions (sequence diagrams)
-- Flashcards: the Arabic lexicon, card intake, FSRS and SM-2 scheduling, the review queue
-- Memorization tester, progress dashboard, friends and invitations, bookmarks sync
-- Checkpoint
+### [07 Feature deep dives](07-features/README.md) ✅
+Each feature traced from the screen to the database, with the bugs and leftovers found on the way.
+1. [The Quran reader](07-features/01-quran-reader.md): content API vs user API, the token cache, parallel pagination, audio, bookmarks sync
+2. [Question generation](07-features/02-question-generation.md): the algorithm, fair shuffling, trivia, and the answer leak through option ids
+3. [Multiplayer end to end](07-features/03-multiplayer.md): room lifecycle, scoring, deadlines and clock skew, heartbeats, polling, race-safe SQL
+4. [Flashcards](07-features/04-flashcards.md): the lexicon, intake, the storage adapter and account migration, the queue, SM-2 and FSRS
+5. [Memorization, progress and social](07-features/05-memorization-progress-social.md): the outbox, the progress read model, friends, invitations, dictionaries
+- [Checkpoint](07-features/checkpoint.md)
 
-### 08 Testing, scripts and deployment 🚧
-- How the test suite is organised (`scripts/run-progress-tests.ts`, `node:assert`)
-- Writing a new test
-- The data scripts (lexical DB, translations)
-- Linting, type checking, `verify:release`
-- Deployment on Vercel and Supabase, environment variables in production
-- Checkpoint
+### [08 Testing, scripts and deployment](08-testing-deployment/README.md) ✅
+How the repo checks itself, how to add a check, and how a change reaches production.
+1. [How the test suite works](08-testing-deployment/01-how-tests-work.md): the runner, module mocking, fakes, property and simulation tests, what the suite misses
+2. [Writing a test](08-testing-deployment/02-writing-a-test.md): two failing tests that expose real bugs (a DST streak reset and the answer leak)
+3. [Scripts and the data pipeline](08-testing-deployment/03-scripts.md): building and seeding the lexicon, the sample-mode footgun, local-stack test safety rules, operator scripts
+4. [Lint, types, build and deployment](08-testing-deployment/04-build-deploy.md): what each check catches, env vars, Vercel, migrations and Edge Functions, deploy order, a CI workflow
+- [Checkpoint](08-testing-deployment/checkpoint.md)
 
 ### 09 Capstone 🚧
 Design and build a small real feature from the database to the UI, with a test, on your own branch. The module gives a few options, a checklist, and the questions a reviewer would ask.
