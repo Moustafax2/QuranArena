@@ -20,16 +20,17 @@ It assumes beginner JavaScript, HTML and CSS and nothing else. Every concept is 
 - **Exercise** blocks are things to do. Exercises marked ⚠ change real files: revert them afterwards.
 - Code blocks labelled `// from src/...` are copied from the repo. The repo may change after the course was written, so if a line number is off by a few lines, search the file for the snippet.
 
-## Suggested schedule (about 4 weeks, 2 to 3 hours a day)
+## Suggested schedule (about 7 weeks, 2 to 3 hours a day)
 
 | Week | Modules |
 |------|---------|
 | 1 | 00 Orientation, 01 JavaScript, 02 TypeScript |
 | 2 | 03 React, 04 Next.js |
 | 3 | 05 Supabase and SQL, 06 Auth, security and privacy, then the advanced lessons 1.5 and 2.5 |
-| 4 | 07 Feature deep dives, 08 Testing and deployment, 09 Capstone |
+| 4 | 07 Feature deep dives, 08 Testing and deployment |
+| 5 to 7 | 09 Capstone: six projects, one to four days each, then the final exam |
 
-Go faster or slower as you like. Modules 01 to 04 are the foundation; don't skip them even if they feel slow. Lessons 1.5 and 2.5 are the advanced layer of JavaScript and TypeScript; they lean on code from Modules 05 and 06, so they fit best in week 3.
+Weeks 1 to 4 teach you to read the repo; weeks 5 to 7 make you change it, which is where most of the skill comes from. Go faster or slower as you like. Modules 01 to 04 are the foundation; don't skip them even if they feel slow. Lessons 1.5 and 2.5 are the advanced layer of JavaScript and TypeScript; they lean on code from Modules 05 and 06, so they fit best in week 3.
 
 ## The big picture
 
@@ -69,7 +70,7 @@ flowchart LR
 
 ## Full outline
 
-Status: ✅ written · 🚧 being written
+Status: ✅ written
 
 ### [00 Orientation](00-orientation/README.md) ✅
 Set up the project, run it, and get a map of the repo before learning any syntax.
@@ -149,8 +150,18 @@ How the repo checks itself, how to add a check, and how a change reaches product
 4. [Lint, types, build and deployment](08-testing-deployment/04-build-deploy.md): what each check catches, env vars, Vercel, migrations and Edge Functions, deploy order, a CI workflow
 - [Checkpoint](08-testing-deployment/checkpoint.md)
 
-### 09 Capstone 🚧
-Design and build a small real feature from the database to the UI, with a test, on your own branch. The module gives a few options, a checklist, and the questions a reviewer would ask.
+### [09 Capstone](09-capstone/README.md) ✅
+Six real projects that change the repo across every layer, then a final exam. Each gives the problem with evidence, the files, the decisions, acceptance criteria and reviewer questions.
+1. [Close the multiplayer answer leak](09-capstone/01-answer-leak.md): an end-to-end data contract change with a safe deploy order
+2. [Dates, scripts and repo hygiene](09-capstone/02-dates-and-hygiene.md): the DST streak fix, a safe lexicon build, CI, dead code removal
+3. [Harden the API](09-capstone/03-api-hardening.md): error leaks, a typed schema validator, rate limiting in Postgres
+4. [Security headers and CSP](09-capstone/04-security-headers.md): an origin inventory, nonces vs `unsafe-inline`, report-only rollout
+5. [Branded ids](09-capstone/05-branded-ids.md): making id mix-ups a compile error
+6. [Build a feature: play again](09-capstone/06-feature-play-again.md): migration to button, with races and polling
+- [Final exam](09-capstone/final-exam.md) ([answers](09-capstone/final-exam-answers.md))
+
+### [Repo map](reference/repo-map.md)
+Every source file with what it does and the lesson that covers it. Use it as a lookup and as a self-test.
 
 ## Where to get help
 
