@@ -43,3 +43,13 @@ type GameEvent =
 **9.** Why is `unknown` a better type than `any` for a caught error or a request body?
 
 **10.** Why is `supabase/functions` excluded from `tsconfig.json`?
+
+## Advanced (after lesson 2.5)
+
+**11.** What does `keyof typeof SIZE_CLASSES` evaluate to in `Spinner.tsx`, and why is deriving it better than writing the union by hand?
+
+**12.** In `updatePref<K extends keyof UserPreferences>(key: K, value: UserPreferences[K])`, what mistake does the generic prevent that `(key: keyof UserPreferences, value: UserPreferences[keyof UserPreferences])` would allow?
+
+**13.** Why does `create-room/route.ts` declare `let resolved: Awaited<ReturnType<typeof resolvePlayerSession>>` instead of naming a type?
+
+**14.** What's the difference between `const x: T = {...}` and `const x = {...} satisfies T`?

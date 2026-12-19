@@ -42,3 +42,11 @@ const total = answers
 **10.** `verses.map(...)` gives each verse's Mushaf page number (with repeats, e.g. `[1, 1, 1, 2, 2]`); `new Set(...)` removes duplicates; `[...set]` turns it back into an array; `.sort((a, b) => a - b)` sorts numerically ascending. Result: the list of distinct pages the surah appears on, e.g. `[1, 2]`. (Lesson 1.2)
 
 Score: 8 or more, move on. Below 7, reread the lessons named next to the ones you missed.
+
+## Advanced
+
+**11.** Without anchors, `.test()` passes if the digits appear *anywhere*, so `"12abc"` or `"x7"` would pass. `^` and `$` require the whole string to be 1 to 9 digits. (Lesson 1.5)
+
+**12.** `c`, `b`, `a`. `c` is synchronous. The `.then` callback is a microtask, which runs as soon as the current script finishes. The timeout is a macrotask, which waits until all microtasks are done. (Lesson 1.5)
+
+**13.** A date-only ISO string is parsed as midnight **UTC**, which is 7 PM on the 18th in Toronto, and `getDate()` reads the local day. The queue works from a real `Date` and local-time methods (`setHours(4, 0, 0, 0)`, `setDate(getDate() - 1)`), never from date-only strings, and uses calendar methods rather than subtracting 24 hours so DST days are handled. (Lesson 1.5)

@@ -21,3 +21,13 @@
 **10.** Edge Functions run on Deno, not Node: they import packages by URL and use `Deno.env`, which Node's type checker can't resolve. They're checked and deployed separately with the Supabase CLI. (Lesson 2.4)
 
 Score: 8 or more, move on to Module 03. Below 7, reread the lessons named next to the ones you missed.
+
+## Advanced
+
+**11.** `"sm" | "md" | "lg"`. It's computed from the object, so adding or removing a size updates the prop type automatically; there's no second list to forget. (Lesson 2.5)
+
+**12.** Pairing a key with another key's value type, such as `updatePref("session_size", true)`. The generic ties `value`'s type to the specific `key` passed. (Lesson 2.5)
+
+**13.** The variable must be declared before the `try` block to be used after it, and the function's resolved type has no exported name. Computing it from the function keeps the declaration correct if the function's return type changes. (Lesson 2.5)
+
+**14.** The annotation checks the value and then *widens* the variable to `T`, forgetting specifics such as exact keys. `satisfies` checks the value against `T` but keeps the value's own, narrower type, so `keyof typeof x` gives the real keys and unknown keys are errors. (Lesson 2.5)

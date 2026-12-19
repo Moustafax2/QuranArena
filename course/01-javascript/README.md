@@ -10,7 +10,10 @@ This module only uses plain JavaScript in its own examples. When it links to rep
 2. [Objects and arrays](02-objects-and-arrays.md)
 3. [Asynchronous JavaScript](03-async.md)
 4. [Modules, errors and classes](04-modules-errors-classes.md)
-5. [Checkpoint](checkpoint.md) ([answers](checkpoint-answers.md))
+5. [Deeper JavaScript: the parts that cause real bugs](05-deeper-javascript.md) (advanced: regex, `this` and prototypes, iteration and generators, microtasks, dates, numbers)
+6. [Checkpoint](checkpoint.md) ([answers](checkpoint-answers.md))
+
+Lessons 1 to 4 are what you need before Module 02. Lesson 5 is the advanced layer; you can do it now or come back after Module 04 or 05, when you'll recognize more of the code it uses.
 
 ## Running the examples
 

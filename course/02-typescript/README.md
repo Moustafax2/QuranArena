@@ -20,7 +20,10 @@ flowchart LR
 2. [Unions, narrowing and type guards](02-unions-and-narrowing.md)
 3. [Generics and utility types](03-generics-and-utility-types.md)
 4. [The TypeScript toolchain](04-toolchain.md)
-5. [Checkpoint](checkpoint.md) ([answers](checkpoint-answers.md))
+5. [Advanced types: computing types from other types](05-advanced-types.md) (advanced: `keyof`, indexed access, mapped and conditional types, `infer`, `satisfies`, branded types, how a typed database client works)
+6. [Checkpoint](checkpoint.md) ([answers](checkpoint-answers.md))
+
+Lesson 5 is the advanced layer. It reads best after Module 05, when the `Database` types it uses are familiar.
 
 ## Running the examples
 

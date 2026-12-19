@@ -26,10 +26,10 @@ It assumes beginner JavaScript, HTML and CSS and nothing else. Every concept is 
 |------|---------|
 | 1 | 00 Orientation, 01 JavaScript, 02 TypeScript |
 | 2 | 03 React, 04 Next.js |
-| 3 | 05 Supabase and SQL, 06 Auth, security and privacy |
+| 3 | 05 Supabase and SQL, 06 Auth, security and privacy, then the advanced lessons 1.5 and 2.5 |
 | 4 | 07 Feature deep dives, 08 Testing and deployment, 09 Capstone |
 
-Go faster or slower as you like. Modules 01 to 04 are the foundation; don't skip them even if they feel slow.
+Go faster or slower as you like. Modules 01 to 04 are the foundation; don't skip them even if they feel slow. Lessons 1.5 and 2.5 are the advanced layer of JavaScript and TypeScript; they lean on code from Modules 05 and 06, so they fit best in week 3.
 
 ## The big picture
 
@@ -83,6 +83,7 @@ The JavaScript the repo actually uses, which is a lot more than a beginner cours
 2. [Objects and arrays](01-javascript/02-objects-and-arrays.md): destructuring, spread, `map`/`filter`/`reduce`, `Map` and `Set`, immutable updates
 3. [Asynchronous JavaScript](01-javascript/03-async.md): the event loop, Promises, `async`/`await`, `fetch`, `Promise.all`, timers and polling
 4. [Modules, errors and classes](01-javascript/04-modules-errors-classes.md): `import`/`export`, `try`/`catch`, custom error classes, JSON
+5. [Deeper JavaScript](01-javascript/05-deeper-javascript.md) (advanced): regular expressions, `this` and prototypes, iterators and generators, microtask order, dates and time zones, numbers
 - [Checkpoint](01-javascript/checkpoint.md)
 
 ### [02 TypeScript](02-typescript/README.md) ✅
@@ -91,6 +92,7 @@ Types as a tool for reading code, not just a hurdle for writing it.
 2. [Unions, narrowing and type guards](02-typescript/02-unions-and-narrowing.md): how `api-validation.ts` checks untrusted input
 3. [Generics and utility types](02-typescript/03-generics-and-utility-types.md): `Promise<T>`, `Record`, `Partial`, `Pick`, `Omit`
 4. [The TypeScript toolchain](02-typescript/04-toolchain.md): `tsconfig.json`, the `@/` path alias, `tsc`, `tsx`, ESLint
+5. [Advanced types](02-typescript/05-advanced-types.md) (advanced): `keyof`, indexed access, mapped and conditional types, `infer`, template literal types, `satisfies`, branded types
 - [Checkpoint](02-typescript/checkpoint.md)
 
 ### [03 React](03-react/README.md) ✅
@@ -120,15 +122,15 @@ SQL from zero on the real schema, then how the database stays correct and locked
 5. [Functions, transactions and race conditions](05-supabase/05-functions-transactions.md): PL/pgSQL, `security definer`, row locks and claims in migration 014, pg_cron
 - [Checkpoint](05-supabase/checkpoint.md)
 
-### 06 Auth, security and privacy 🚧
-- HTTP, cookies and sessions from zero
-- OAuth 2.0 and OpenID Connect with PKCE: the Quran Foundation sign-in flow, step by step (sequence diagram)
-- The encrypted session cookie (`qf-user/session.ts`) and token refresh
-- Guest players and signed guest tokens
-- `proxy.ts`: same-origin checks (CSRF) and the consent gate
-- Input validation, safe error messages (`public-error.ts`), secrets, and the service-role key
-- Privacy features: consent, data export, deletion, retention jobs
-- Checkpoint
+### [06 Auth, security and privacy](06-auth-security/README.md) ✅
+Who is calling, what they may do, and what the app keeps about them. Includes a dependency-free crypto lab that reproduces the app's PKCE, AES-GCM cookies and JWTs.
+1. [HTTP, cookies and sessions](06-auth-security/01-http-cookies-sessions.md): cookie attributes, stateless sessions plus `session_version`, the cookie carrier
+2. [OAuth 2.0, OpenID Connect and PKCE](06-auth-security/02-oauth-oidc-pkce.md): the Quran.com sign-in step by step, `state`, `nonce`, ID token verification, open redirects
+3. [The encrypted session cookie and token refresh](06-auth-security/03-session-cookie-and-refresh.md): AES-GCM line by line, refresh token rotation, the H2 race and its fix
+4. [Guests, player resolution and server-to-server trust](06-auth-security/04-guests-and-trust.md): signed guest tokens, never trusting a supplied player id, the Edge Function secret, timing attacks
+5. [The request gate](06-auth-security/05-request-gate.md): CSRF and `proxy.ts`, the consent gate, input validation, injection and XSS, safe errors, secrets
+6. [Privacy](06-auth-security/06-privacy.md): consent receipts, export, deletion and the erasure ledger, disconnect, retention jobs
+- [Checkpoint](06-auth-security/checkpoint.md)
 
 ### 07 Feature deep dives 🚧
 - The Quran reader: chapters, verses, Mushaf pages, audio and the verse player

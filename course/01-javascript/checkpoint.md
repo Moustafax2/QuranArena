@@ -60,3 +60,11 @@ import { Header } from "./Header";
 ```js
 const pageNumbers = [...new Set(verses.map((v) => v.page_number))].sort((a, b) => a - b);
 ```
+
+## Advanced (after lesson 1.5)
+
+**11.** Why does `/^\d{1,9}$/` need both `^` and `$`? Give an input that passes without them and is rejected with them.
+
+**12.** In what order do these print, and why? `setTimeout(() => log("a")); Promise.resolve().then(() => log("b")); log("c");`
+
+**13.** `new Date("2026-12-19").getDate()` returns 18 on a laptop in Toronto. Explain, and say how the flashcard queue avoids this kind of bug when it computes a study day.
