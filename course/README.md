@@ -111,15 +111,14 @@ The framework around React: routing, where code runs, caching, and the backend.
 5. [proxy.ts, configuration and the build](04-nextjs/05-proxy-config-build.md): origin and consent checks, `next.config.ts`, env files, Vercel
 - [Checkpoint](04-nextjs/checkpoint.md)
 
-### 05 Supabase and SQL 🚧
-- What a relational database is; SQL from zero (`SELECT`, `INSERT`, `JOIN`, constraints)
-- The Quran Arena data model, table by table (with an ER diagram)
-- Migrations: reading `supabase/migrations/` in order
-- Supabase clients: anon key vs service-role key, and why the app uses the server for everything
-- Row Level Security, grants (`012_revoke_client_grants.sql`) and RPC functions (`004_atomic_score_rpc.sql`)
-- Transactions and race conditions (`014_multiplayer_atomic_transitions.sql`)
-- Running Supabase locally
-- Checkpoint
+### [05 Supabase, PostgreSQL and SQL](05-supabase/README.md) ✅
+SQL from zero on the real schema, then how the database stays correct and locked down. Includes a no-Docker practice database built from the real migrations.
+1. [SQL from zero](05-supabase/01-sql-basics.md): SELECT, INSERT/UPDATE/DELETE, upserts, types, constraints, joins, aggregates, indexes
+2. [The Quran Arena data model](05-supabase/02-data-model.md): every table, with an ER diagram and the design patterns behind it
+3. [Migrations: the schema's history](05-supabase/03-migrations.md): append-only rules, reading 001 to 017, ordering quirks, the Supabase CLI
+4. [Supabase: keys, roles, grants and RLS](05-supabase/04-supabase-security.md): why migration 012 locked the public API out, supabase-js, the 1,000-row cap
+5. [Functions, transactions and race conditions](05-supabase/05-functions-transactions.md): PL/pgSQL, `security definer`, row locks and claims in migration 014, pg_cron
+- [Checkpoint](05-supabase/checkpoint.md)
 
 ### 06 Auth, security and privacy 🚧
 - HTTP, cookies and sessions from zero
